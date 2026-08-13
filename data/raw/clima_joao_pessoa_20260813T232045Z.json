@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": -34.8631,
+    "lat": -7.115
+  },
+  "weather": [
+    {
+      "id": 801,
+      "main": "Clouds",
+      "description": "algumas nuvens",
+      "icon": "02n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 23.52,
+    "feels_like": 24.04,
+    "temp_min": 23.52,
+    "temp_max": 23.52,
+    "pressure": 1018,
+    "humidity": 81,
+    "sea_level": 1018,
+    "grnd_level": 1013
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 4.55,
+    "deg": 154,
+    "gust": 7.4
+  },
+  "clouds": {
+    "all": 15
+  },
+  "dt": 1786662603,
+  "sys": {
+    "country": "BR",
+    "sunrise": 1786609707,
+    "sunset": 1786652424
+  },
+  "timezone": -10800,
+  "id": 3397277,
+  "name": "João Pessoa",
+  "cod": 200
+}

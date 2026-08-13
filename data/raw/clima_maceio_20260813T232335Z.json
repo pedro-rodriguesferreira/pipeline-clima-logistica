@@ -1,0 +1,45 @@
+{
+  "coord": {
+    "lon": -35.7353,
+    "lat": -9.6658
+  },
+  "weather": [
+    {
+      "id": 800,
+      "main": "Clear",
+      "description": "céu limpo",
+      "icon": "01n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 25.69,
+    "feels_like": 26.35,
+    "temp_min": 25.69,
+    "temp_max": 25.69,
+    "pressure": 1018,
+    "humidity": 78,
+    "sea_level": 1018,
+    "grnd_level": 1016
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 2.06,
+    "deg": 150
+  },
+  "clouds": {
+    "all": 4
+  },
+  "dt": 1786663200,
+  "sys": {
+    "type": 1,
+    "id": 8413,
+    "country": "BR",
+    "sunrise": 1786610079,
+    "sunset": 1786652471
+  },
+  "timezone": -10800,
+  "id": 3395981,
+  "name": "Maceió",
+  "cod": 200
+}

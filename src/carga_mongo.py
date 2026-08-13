@@ -23,8 +23,8 @@ logger = logging.getLogger(__name__)
 
 def classificar_risco(condicao_id: int, velocidade_vento: float) -> str:
     """
-    Classifica o risco climático para operação de entrega, baseado em:
-    - Codigos de condicao da OpenWeatherMap (200-299 tempestade, 300-699 chuva/neve, 700-799 neblina)
+    Classifica o risco climatico para operacao de entrega, baseado em:
+    - Codigos de condicao da OpenWeatherMap (200-299 tempestade, 300-799 chuva/neve/neblina)
     - Escala de Beaufort para vento (limiares de risco para veiculos de caixa alta e conducao)
     """
     tempestade = 200 <= condicao_id <= 299
@@ -55,8 +55,10 @@ def resumir(df: pd.DataFrame) -> list[dict]:
             axis=1,
         )
 
+        # CORRIGIDO: agora checa os DOIS limites (300 a 799), nao so o inferior.
+        # Antes, "condicao_id >= 300" tambem contava ceu limpo/nublado (id 800+) como chuva.
         pct_chuva_neve_neblina = float(
-            (grupo["condicao_id"] >= 300).mean()
+            ((grupo["condicao_id"] >= 300) & (grupo["condicao_id"] <= 799)).mean()
         )
 
         # risco predominante = o mais frequente entre as coletas da cidade

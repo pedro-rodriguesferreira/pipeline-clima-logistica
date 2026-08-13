@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": -38.5108,
+    "lat": -12.9711
+  },
+  "weather": [
+    {
+      "id": 800,
+      "main": "Clear",
+      "description": "céu limpo",
+      "icon": "01n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 24.12,
+    "feels_like": 24.39,
+    "temp_min": 24.12,
+    "temp_max": 24.12,
+    "pressure": 1019,
+    "humidity": 69,
+    "sea_level": 1019,
+    "grnd_level": 1018
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 3.89,
+    "deg": 110,
+    "gust": 3.91
+  },
+  "clouds": {
+    "all": 1
+  },
+  "dt": 1786662640,
+  "sys": {
+    "country": "BR",
+    "sunrise": 1786610959,
+    "sunset": 1786652924
+  },
+  "timezone": -10800,
+  "id": 3450554,
+  "name": "Salvador",
+  "cod": 200
+}
