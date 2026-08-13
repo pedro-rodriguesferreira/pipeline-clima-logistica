@@ -1,0 +1,45 @@
+{
+  "coord": {
+    "lon": -35.7353,
+    "lat": -9.6658
+  },
+  "weather": [
+    {
+      "id": 804,
+      "main": "Clouds",
+      "description": "nublado",
+      "icon": "04n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 22.69,
+    "feels_like": 23.47,
+    "temp_min": 22.69,
+    "temp_max": 22.69,
+    "pressure": 1018,
+    "humidity": 94,
+    "sea_level": 1018,
+    "grnd_level": 1016
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 0.51,
+    "deg": 0
+  },
+  "clouds": {
+    "all": 100
+  },
+  "dt": 1786584023,
+  "sys": {
+    "type": 1,
+    "id": 8413,
+    "country": "BR",
+    "sunrise": 1786523702,
+    "sunset": 1786566068
+  },
+  "timezone": -10800,
+  "id": 3395981,
+  "name": "Maceió",
+  "cod": 200
+}

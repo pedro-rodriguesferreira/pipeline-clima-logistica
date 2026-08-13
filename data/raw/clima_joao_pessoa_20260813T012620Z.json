@@ -1,0 +1,44 @@
+{
+  "coord": {
+    "lon": -34.8631,
+    "lat": -7.115
+  },
+  "weather": [
+    {
+      "id": 800,
+      "main": "Clear",
+      "description": "céu limpo",
+      "icon": "01n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 22.59,
+    "feels_like": 22.94,
+    "temp_min": 22.59,
+    "temp_max": 22.59,
+    "pressure": 1018,
+    "humidity": 78,
+    "sea_level": 1018,
+    "grnd_level": 1013
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 4.77,
+    "deg": 159,
+    "gust": 6.35
+  },
+  "clouds": {
+    "all": 7
+  },
+  "dt": 1786584002,
+  "sys": {
+    "country": "BR",
+    "sunrise": 1786523327,
+    "sunset": 1786566025
+  },
+  "timezone": -10800,
+  "id": 3397277,
+  "name": "João Pessoa",
+  "cod": 200
+}

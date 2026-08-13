@@ -1,0 +1,46 @@
+{
+  "coord": {
+    "lon": -38.5247,
+    "lat": -3.7227
+  },
+  "weather": [
+    {
+      "id": 802,
+      "main": "Clouds",
+      "description": "nuvens dispersas",
+      "icon": "03n"
+    }
+  ],
+  "base": "stations",
+  "main": {
+    "temp": 27.34,
+    "feels_like": 30.29,
+    "temp_min": 27.34,
+    "temp_max": 27.34,
+    "pressure": 1015,
+    "humidity": 78,
+    "sea_level": 1015,
+    "grnd_level": 1013
+  },
+  "visibility": 10000,
+  "wind": {
+    "speed": 5.37,
+    "deg": 99,
+    "gust": 8.05
+  },
+  "clouds": {
+    "all": 29
+  },
+  "dt": 1786584035,
+  "sys": {
+    "type": 2,
+    "id": 2008290,
+    "country": "BR",
+    "sunrise": 1786523987,
+    "sunset": 1786567122
+  },
+  "timezone": -10800,
+  "id": 6320062,
+  "name": "Fortaleza",
+  "cod": 200
+}
