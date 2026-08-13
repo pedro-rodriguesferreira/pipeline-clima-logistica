@@ -11,7 +11,7 @@ RAW_DIR = Path("data/raw")
 
 
 def listar_raws() -> list[Path]:
-    """Lista todos os arquivos raw de clima, em ordem cronológica pelo nome."""
+    """Lista todos os arquivos raw de clima, em ordem cronologica pelo nome."""
     return sorted(RAW_DIR.glob("clima_*.json"))
 
 
@@ -32,6 +32,7 @@ def transformar(dados: dict, origem: str) -> pd.DataFrame:
         "sensacao_termica": dados.get("main", {}).get("feels_like"),
         "umidade": dados.get("main", {}).get("humidity"),
         "condicao": condicao.get("main"),
+        "condicao_id": condicao.get("id"),
         "descricao": condicao.get("description"),
         "velocidade_vento": dados.get("wind", {}).get("speed"),
         "data_medicao": (
@@ -46,7 +47,7 @@ def transformar(dados: dict, origem: str) -> pd.DataFrame:
 
 def validar(df: pd.DataFrame) -> None:
     """Barra o pipeline se houver dado essencial faltando ou fora do esperado."""
-    colunas_obrigatorias = ["cidade", "temperatura", "umidade", "data_medicao"]
+    colunas_obrigatorias = ["cidade", "temperatura", "umidade", "data_medicao", "condicao_id"]
 
     for coluna in colunas_obrigatorias:
         if df[coluna].isnull().any():
