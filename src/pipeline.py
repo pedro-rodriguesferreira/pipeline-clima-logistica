@@ -5,11 +5,13 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd
+from pymongo import MongoClient
 from sqlalchemy import create_engine
 
 from coleta import coletar_clima, salvar_raw, CIDADES
 from transforma import listar_raws, carregar_raw, transformar, validar
-from config import POSTGRES_URL
+from carga_mongo import resumir, NOME_COLECAO
+from config import POSTGRES_URL, MONGO_URL
 
 NOME_TABELA = "clima_logistica"
 
@@ -47,7 +49,7 @@ def transform() -> pd.DataFrame:
     return df
 
 
-def load(df: pd.DataFrame) -> None:
+def load_postgres(df: pd.DataFrame) -> None:
     """L: grava a foto inteira no Postgres. replace = reexecutavel sem medo."""
     engine = create_engine(POSTGRES_URL)
     df.to_sql(NOME_TABELA, engine, if_exists="replace", index=False)
@@ -55,14 +57,28 @@ def load(df: pd.DataFrame) -> None:
     total = pd.read_sql(
         f"SELECT COUNT(*) AS n FROM {NOME_TABELA}", engine
     )["n"][0]
-    logger.info("carga concluida: %d linhas", total)
+    logger.info("carga Postgres concluida: %d linhas", total)
+
+
+def load_mongo(df: pd.DataFrame) -> None:
+    """L: grava a visao derivada (resumo de risco por cidade) no MongoDB Atlas."""
+    documentos = resumir(df)
+
+    cliente = MongoClient(MONGO_URL)
+    colecao = cliente["pipeline_logistica"][NOME_COLECAO]
+    colecao.delete_many({})
+    colecao.insert_many(documentos)
+    cliente.close()
+
+    logger.info("carga Mongo concluida: %d documentos", len(documentos))
 
 
 def main() -> None:
     logger.info("pipeline iniciado")
     extract()
     df = transform()
-    load(df)
+    load_postgres(df)
+    load_mongo(df)
     logger.info("pipeline concluido com sucesso")
 
 
